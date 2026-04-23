@@ -40,5 +40,11 @@ namespace PWLab6
         {
             Application.Exit();
         }
+
+        private void btnWyniki_Click(object sender, EventArgs e)
+        {
+            FormWyniki wyniki = new FormWyniki();
+            wyniki.ShowDialog();
+        }
     }
 }

@@ -140,12 +140,12 @@ namespace PWLab6
             {
                 zdobytePunkty++;
                 klikniety.Tag = "puste";
-                
                 klikniety.BackgroundImage = Properties.Resources.smietnik;
 
-                if (zdobytePunkty >= 10)
+                
+                if (zdobytePunkty >= GameSettings.LiczbaHyrax)
                 {
-                    KoniecGry("Wygrana! Złapałeś wystarczająco Hyrax!");
+                    KoniecGry("Wygrana! Złapałeś wszystkie Hyraxy!", true);
                 }
             }
             else if (typ == "szop")
@@ -158,16 +158,24 @@ namespace PWLab6
             }
         }
 
-        private void KoniecGry(string wiadomosc)
+       private void KoniecGry(string wiadomosc, bool wygrana = false)
         {
             timerCzas.Stop();
             timerPojawianie.Stop();
             timerZnikanie.Stop();
 
-            tableLayoutPanelPlansza.Enabled = false; 
+            tableLayoutPanelPlansza.Enabled = false;
 
-            MessageBox.Show(wiadomosc, "Koniec Gry"); 
-            this.Close(); 
+            
+            if (wygrana)
+            {
+                int zuzytyCzas = GameSettings.CzasGry - pozostalyCzas;
+                string wpis = $"Wygrałeś w czasie: {zuzytyCzas} s (Pozostało: {pozostalyCzas} s)";
+                GameSettings.ListaWynikow.Add(wpis);
+            }
+
+            MessageBox.Show(wiadomosc, "Koniec Gry");
+            this.Close();
         }
     }
 }

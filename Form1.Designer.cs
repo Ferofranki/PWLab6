@@ -32,6 +32,7 @@
             this.btnStart = new System.Windows.Forms.Button();
             this.btnUstawienia = new System.Windows.Forms.Button();
             this.btnKoniec = new System.Windows.Forms.Button();
+            this.btnWyniki = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // label1
@@ -75,11 +76,22 @@
             this.btnKoniec.UseVisualStyleBackColor = true;
             this.btnKoniec.Click += new System.EventHandler(this.btnKoniec_Click);
             // 
+            // btnWyniki
+            // 
+            this.btnWyniki.Location = new System.Drawing.Point(13, 249);
+            this.btnWyniki.Name = "btnWyniki";
+            this.btnWyniki.Size = new System.Drawing.Size(88, 61);
+            this.btnWyniki.TabIndex = 4;
+            this.btnWyniki.Text = "WYNIKI";
+            this.btnWyniki.UseVisualStyleBackColor = true;
+            this.btnWyniki.Click += new System.EventHandler(this.btnWyniki_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(341, 322);
+            this.Controls.Add(this.btnWyniki);
             this.Controls.Add(this.btnKoniec);
             this.Controls.Add(this.btnUstawienia);
             this.Controls.Add(this.btnStart);
@@ -98,6 +110,7 @@
         private System.Windows.Forms.Button btnStart;
         private System.Windows.Forms.Button btnUstawienia;
         private System.Windows.Forms.Button btnKoniec;
+        private System.Windows.Forms.Button btnWyniki;
     }
 }
 
