@@ -32,30 +32,30 @@ namespace PWLab6
 
         private void PrzygotujPlansze()
         {
-
-            
             tableLayoutPanelPlansza.RowCount = GameSettings.PlanszaY;
             tableLayoutPanelPlansza.ColumnCount = GameSettings.PlanszaX;
             tableLayoutPanelPlansza.Controls.Clear();
             tableLayoutPanelPlansza.RowStyles.Clear();
             tableLayoutPanelPlansza.ColumnStyles.Clear();
 
-            // Ustawienie równych wymiarów komórek
             for (int i = 0; i < GameSettings.PlanszaX; i++)
                 tableLayoutPanelPlansza.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / GameSettings.PlanszaX));
             for (int i = 0; i < GameSettings.PlanszaY; i++)
                 tableLayoutPanelPlansza.RowStyles.Add(new RowStyle(SizeType.Percent, 100f / GameSettings.PlanszaY));
 
-            // Generowanie przycisków
             for (int row = 0; row < GameSettings.PlanszaY; row++)
             {
                 for (int col = 0; col < GameSettings.PlanszaX; col++)
                 {
                     Button btn = new Button();
                     btn.Dock = DockStyle.Fill;
-                    btn.Image = Properties.Resources.smietnik; // Ustawienie domyślnej grafiki śmietnika 
-                    btn.Tag = "puste"; // Tag posłuży nam do sprawdzania co jest na przycisku
-                    btn.Click += Przycisk_Click; // Podpięcie zdarzenia kliknięcia
+
+                    
+                    btn.BackgroundImageLayout = ImageLayout.Zoom;
+                    btn.BackgroundImage = Properties.Resources.smietnik;
+
+                    btn.Tag = "puste";
+                    btn.Click += Przycisk_Click;
 
                     tableLayoutPanelPlansza.Controls.Add(btn, col, row);
                     wszystkiePrzyciski.Add(btn);
@@ -72,7 +72,7 @@ namespace PWLab6
             timerPojawianie.Start();
         }
 
-        // Odliczanie czasu
+       
         private void timerCzas_Tick(object sender, EventArgs e)
         {
             pozostalyCzas--;
@@ -84,20 +84,19 @@ namespace PWLab6
             }
         }
 
-        // Mechanika pojawiania się zwierząt (co 3 sekundy)
+        
         private void timerPojawianie_Tick(object sender, EventArgs e)
         {
-            WyczyscPlansze(); // Upewnij się, że poprzednie zniknęły
-
-            // Losuj pozycje dla Hyrax, Szopów i Krokodyla
+            WyczyscPlansze(); 
+            
             RozstawZwierze(GameSettings.LiczbaHyrax, Properties.Resources.hyraxa, "hyraxa");
             RozstawZwierze(GameSettings.LiczbaSzopow, Properties.Resources.szop, "szop");
             RozstawZwierze(GameSettings.LiczbaKrokodyli, Properties.Resources.krokodyl, "krokodyl");
 
-            timerZnikanie.Start(); // Uruchom timer odpowiedzialny za zniknięcie (max 1 s)
+            timerZnikanie.Start(); 
         }
 
-        // Mechanika znikania (po 1 sekundzie)
+       
         private void timerZnikanie_Tick(object sender, EventArgs e)
         {
             timerZnikanie.Stop();
@@ -108,7 +107,7 @@ namespace PWLab6
         {
             foreach (var btn in wszystkiePrzyciski)
             {
-                btn.Image = Properties.Resources.smietnik;
+                btn.BackgroundImage = Properties.Resources.smietnik;
                 btn.Tag = "puste";
             }
         }
@@ -121,17 +120,17 @@ namespace PWLab6
                 int losowyIndex = rnd.Next(wszystkiePrzyciski.Count);
                 Button btn = wszystkiePrzyciski[losowyIndex];
 
-                // Jeśli pole jest puste, wstaw zwierzaka
                 if (btn.Tag.ToString() == "puste")
                 {
-                    btn.Image = obrazek;
+                   
+                    btn.BackgroundImage = obrazek;
                     btn.Tag = tag;
                     wstawiono++;
                 }
             }
         }
 
-        // Mechanika klikania
+
         private void Przycisk_Click(object sender, EventArgs e)
         {
             Button klikniety = sender as Button;
@@ -139,23 +138,23 @@ namespace PWLab6
 
             if (typ == "hyraxa")
             {
-                zdobytePunkty++; // Punkt za Hyraxe 
+                zdobytePunkty++;
                 klikniety.Tag = "puste";
-                klikniety.Image = Properties.Resources.smietnik;
+                
+                klikniety.BackgroundImage = Properties.Resources.smietnik;
 
-                // Gra kończy się sukcesem, gdy np. zdobędziemy wymagana ilosc punktów. Z instrukcji wynika, że wygrywamy "gdy złapiemy wszystkie" - zdefiniuj tu swój warunek wygranej np. zdobycie X punktów.
-                if (zdobytePunkty >= 10) // Przykładowy warunek wygranej
+                if (zdobytePunkty >= 10)
                 {
                     KoniecGry("Wygrana! Złapałeś wystarczająco Hyrax!");
                 }
             }
             else if (typ == "szop")
             {
-                zdobytePunkty--; // Strata punktu za Szopa 
+                zdobytePunkty--;
             }
             else if (typ == "krokodyl")
             {
-                KoniecGry("Przegrana! Zjadł Cię krokodyl."); // Gra kończy się porażką 
+                KoniecGry("Przegrana! Zjadł Cię krokodyl.");
             }
         }
 
@@ -165,10 +164,10 @@ namespace PWLab6
             timerPojawianie.Stop();
             timerZnikanie.Stop();
 
-            tableLayoutPanelPlansza.Enabled = false; // Zablokowanie okna z planszą 
+            tableLayoutPanelPlansza.Enabled = false; 
 
-            MessageBox.Show(wiadomosc, "Koniec Gry"); // Popup informacyjny 
-            this.Close(); // Zamknięcie okna gry i powrót do Menu
+            MessageBox.Show(wiadomosc, "Koniec Gry"); 
+            this.Close(); 
         }
     }
 }
